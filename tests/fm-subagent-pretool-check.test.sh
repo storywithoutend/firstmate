@@ -276,6 +276,76 @@ test_missing_jq_stdin_transport_fails_open() {
   pass "missing jq for stdin transport fails open rather than denying every tool call"
 }
 
+# The Pi adapter for this guard is the tool_call handler in
+# .pi/extensions/fm-primary-turnend-guard.ts. Drive that handler directly
+# against the real checker so the assertion is Pi's documented block contract
+# ({block: true, reason}) rather than the extension's source text.
+install_pi_guard_fixture() {
+  local repo=$1
+  mkdir -p "$repo/.pi/extensions/lib" "$repo/bin" "$repo/state"
+  cp "$ROOT/.pi/extensions/fm-primary-turnend-guard.ts" "$repo/.pi/extensions/"
+  cp "$ROOT/.pi/extensions/lib/fm-operational-input.ts" "$repo/.pi/extensions/lib/"
+  cp "$CHECK" "$ROOT/bin/fm-primary-scope-lib.sh" "$repo/bin/"
+  chmod +x "$repo/bin/fm-subagent-pretool-check.sh"
+  printf '# fixture\n' > "$repo/AGENTS.md"
+}
+
+drive_pi_tool_call() {
+  local repo=$1 tool=$2
+  NODE_NO_WARNINGS=1 PLUGIN="$repo/.pi/extensions/fm-primary-turnend-guard.ts" \
+    TOOL_NAME="$tool" FM_HOME="$repo" FM_ROOT_OVERRIDE="$repo" \
+    node --input-type=module <<'JS'
+import { pathToFileURL } from "node:url";
+
+let handler = null;
+const pi = {
+  on(event, fn) { if (event === "tool_call") handler = fn; },
+  sendMessage() {},
+  sendUserMessage() {},
+};
+const mod = await import(pathToFileURL(process.env.PLUGIN).href);
+mod.default(pi);
+if (!handler) throw new Error("extension registered no tool_call handler");
+const result = await handler(
+  { type: "tool_call", toolName: process.env.TOOL_NAME, input: {} },
+  {},
+);
+process.stdout.write(JSON.stringify(result ?? null));
+JS
+}
+
+test_pi_extension_blocks_delegation_tools_only_in_a_primary_home() {
+  local repo="$TMP_ROOT/pi-primary" child="$TMP_ROOT/pi-child" result
+  command -v node >/dev/null 2>&1 || { echo "skip: node not found for the Pi adapter check"; return 0; }
+  install_pi_guard_fixture "$repo"
+  git -C "$repo" init -q
+  git -C "$repo" config user.name fixture
+  git -C "$repo" config user.email fixture@example.test
+  git -C "$repo" add -A
+  git -C "$repo" commit -qm fixture
+
+  result=$(drive_pi_tool_call "$repo" spawn_agent) \
+    || fail "driving the Pi tool_call handler failed: $result"
+  case "$result" in
+    *'"block":true'*) : ;;
+    *) fail "a delegation-shaped Pi tool must be blocked, got: $result" ;;
+  esac
+  case "$result" in
+    *'[subagent-dispatch]'*) : ;;
+    *) fail "the Pi block reason must carry the guard's actionable text, got: $result" ;;
+  esac
+
+  result=$(drive_pi_tool_call "$repo" read) || fail "read tool_call failed: $result"
+  [ "$result" = "{}" ] || fail "an ordinary Pi tool must not be blocked, got: $result"
+
+  git -C "$repo" worktree add -q -b pi-fixture-child "$child"
+  install_pi_guard_fixture "$child"
+  result=$(drive_pi_tool_call "$child" spawn_agent) \
+    || fail "driving the Pi tool_call handler in a worktree failed: $result"
+  [ "$result" = "{}" ] || fail "a task worktree must keep delegation tools, got: $result"
+  pass "the Pi tool_call adapter blocks delegation tools in a primary home and is inert for workers"
+}
+
 test_guard_denies_every_currently_known_delegation_tool
 test_guard_denies_hypothetical_future_tools
 test_guard_allows_ordinary_and_observe_only_tools
@@ -286,6 +356,7 @@ test_deny_message_defers_to_intake_classification
 test_escape_hatch_allows_deliberate_use
 test_task_worktree_and_non_firstmate_repo_are_inert
 test_secondmate_home_is_in_scope
+test_pi_extension_blocks_delegation_tools_only_in_a_primary_home
 test_stdin_transports_and_output_shapes
 test_malformed_transport_fails_open
 test_missing_jq_stdin_transport_fails_open

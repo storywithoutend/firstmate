@@ -56,6 +56,7 @@
     },
     {
       "files": [
+        "ask-matt/PHASE-BOUNDARIES.md",
         "ask-matt/SKILL.md",
         "code-review/SKILL.md",
         "codebase-design/DESIGN-IT-TWICE.md",
@@ -67,7 +68,9 @@
         "handoff/SKILL.md",
         "implement/SKILL.md",
         "improve-codebase-architecture/SKILL.md",
+        "prototype/LOGIC.md",
         "prototype/SKILL.md",
+        "prototype/UI.md",
         "research/SKILL.md",
         "resolving-merge-conflicts/SKILL.md",
         "setup-matt-pocock-skills/SKILL.md",
