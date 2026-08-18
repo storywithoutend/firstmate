@@ -1,0 +1,35 @@
+{
+  "packages": [
+    {
+      "source": "npm:pi-subagents",
+      "autoload": false,
+      "extensions": [
+        "-index.ts"
+      ],
+      "skills": [
+        "-skills/pi-subagents/SKILL.md"
+      ],
+      "prompts": [
+        "-prompts/gather-context-and-clarify.md",
+        "-prompts/parallel-cleanup.md",
+        "-prompts/parallel-context-build.md",
+        "-prompts/parallel-handoff-plan.md",
+        "-prompts/parallel-research.md",
+        "-prompts/parallel-review.md",
+        "-prompts/review-loop.md"
+      ]
+    }
+  ],
+  "skills": [
+    "/Users/davidchu/.pi/agent/skills/llmwiki-hunt/SKILL.md",
+    "-/Users/davidchu/.pi/agent/skills/llmwiki-hunt/SKILL.md",
+    "/Users/davidchu/.pi/agent/skills/llmwiki-ingest/SKILL.md",
+    "-/Users/davidchu/.pi/agent/skills/llmwiki-ingest/SKILL.md",
+    "/Users/davidchu/.pi/agent/skills/llmwiki-lint/SKILL.md",
+    "-/Users/davidchu/.pi/agent/skills/llmwiki-lint/SKILL.md",
+    "/Users/davidchu/.pi/agent/skills/llmwiki-query/SKILL.md",
+    "-/Users/davidchu/.pi/agent/skills/llmwiki-query/SKILL.md",
+    "/Users/davidchu/.pi/agent/skills/llmwiki-setup/SKILL.md",
+    "-/Users/davidchu/.pi/agent/skills/llmwiki-setup/SKILL.md"
+  ]
+}
