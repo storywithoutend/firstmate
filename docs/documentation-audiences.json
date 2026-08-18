@@ -185,6 +185,194 @@
       "audience": "agent-runtime"
     },
     {
+      "path": ".pi/skills/ask-matt/PHASE-BOUNDARIES.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/ask-matt/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/code-review/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/codebase-design/DEEPENING.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/codebase-design/DESIGN-IT-TWICE.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/codebase-design/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/diagnosing-bugs/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/domain-modeling/ADR-FORMAT.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/domain-modeling/CONTEXT-FORMAT.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/domain-modeling/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/grill-me/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/grill-with-docs/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/grilling/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/handoff/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/implement/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/improve-codebase-architecture/HTML-REPORT.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/improve-codebase-architecture/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/prototype/LOGIC.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/prototype/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/prototype/UI.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/research/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/resolving-merge-conflicts/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/setup-matt-pocock-skills/domain.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/setup-matt-pocock-skills/issue-tracker-github.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/setup-matt-pocock-skills/issue-tracker-local.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/setup-matt-pocock-skills/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/setup-matt-pocock-skills/triage-labels.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/tdd/mocking.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/tdd/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/tdd/tests.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/teach/GLOSSARY-FORMAT.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/teach/LEARNING-RECORD-FORMAT.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/teach/MISSION-FORMAT.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/teach/RESOURCES-FORMAT.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/teach/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/to-questionnaire/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/to-spec/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/to-tickets/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/triage/AGENT-BRIEF.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/triage/OUT-OF-SCOPE.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/triage/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/wait-what/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/wayfinder/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/wizard/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/writing-for-agents/SKILL-MECHANICS.md",
+      "audience": "agent-runtime"
+    },
+    {
+      "path": ".pi/skills/writing-for-agents/SKILL.md",
+      "audience": "agent-runtime"
+    },
+    {
       "path": "AGENTS.md",
       "audience": "agent-runtime"
     },

@@ -1,0 +1,60 @@
+{
+  "source": "https://github.com/mattpocock/skills",
+  "sourceCommit": "9c9f36ccd3995266cd675468af71639c8dde1ec5",
+  "pluginVersion": "1.2.3",
+  "license": "MIT",
+  "licenseFile": "mattpocock-skills-LICENSE",
+  "installer": {
+    "package": "skills",
+    "version": "1.5.22",
+    "integrity": "sha512-cHiLjwZEawWFvudIqeeMZlvZayTLbRouydMbblyrdiyH7ZLbqUrSrEEr+Tg+X265iztRlVMsyOYRwpD5JxBsvg==",
+    "scope": "project",
+    "agent": "pi",
+    "mode": "copy"
+  },
+  "installedSkills": [
+    "ask-matt",
+    "diagnosing-bugs",
+    "grill-with-docs",
+    "triage",
+    "improve-codebase-architecture",
+    "setup-matt-pocock-skills",
+    "tdd",
+    "to-spec",
+    "to-tickets",
+    "wayfinder",
+    "implement",
+    "prototype",
+    "research",
+    "domain-modeling",
+    "codebase-design",
+    "code-review",
+    "resolving-merge-conflicts",
+    "wizard",
+    "grill-me",
+    "grilling",
+    "handoff",
+    "teach",
+    "to-questionnaire",
+    "wait-what",
+    "writing-for-agents"
+  ],
+  "localCompatibilityEdits": [
+    {
+      "files": [
+        "domain-modeling/CONTEXT-FORMAT.md",
+        "wayfinder/SKILL.md"
+      ],
+      "change": "Rendered illustrative paths inside fenced examples as code instead of live Markdown links so repository link validation does not treat placeholders as files."
+    }
+  ],
+  "safetyReview": {
+    "reviewed": true,
+    "notes": [
+      "The installed skills match upstream except for the documented fenced-example link edits and remain subordinate to the repository AGENTS.md.",
+      "Some skills instruct agents to create commits, mutate issue trackers, run parallel or background agents, or handle credentials; Firstmate approval, merge, discard, security, and tool-routing boundaries still apply.",
+      "The bundled shell templates were reviewed but not executed.",
+      "setup-matt-pocock-skills was installed but not executed."
+    ]
+  }
+}
