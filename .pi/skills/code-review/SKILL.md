@@ -1,9 +1,13 @@
 ---
 name: code-review
-description: Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes — Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to "review since X".
+description: Produce an explicitly requested standalone Firstmate review since a fixed point along separate Standards and Spec axes.
 ---
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
+
+This skill is an explicitly requested knowledge-only review.
+Routine implementation review belongs to the project's configured validation path and does not invoke this skill as an additional gate.
+Commission a Firstmate review scout to assess the diff between `HEAD` and the supplied fixed point along two axes:
 
 - **Standards** — does the code conform to this repo's documented coding standards?
 - **Spec** — does the code faithfully implement the originating issue / spec?
@@ -55,7 +59,11 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Middle Man** — a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest** — a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-### 4. Spawn both sub-agents in parallel
+### 4. Run both review axes independently
+
+Inside the Firstmate review scout, keep the Standards and Spec analyses independent.
+Use parallel isolated analysis only when the worker runtime already provides it safely.
+Otherwise run the axes sequentially with separate evidence notes and do not let one axis rerank or suppress the other.
 
 **Standards sub-agent prompt** — include:
 

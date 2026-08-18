@@ -1,22 +1,31 @@
 ---
 name: to-spec
-description: Turn the current conversation into a spec and publish it to the project issue tracker — no interview, just synthesis of what you've already discussed.
+description: Turn the current conversation into a draft specification, then publish it only when the captain explicitly requests that project artifact.
 disable-model-invocation: true
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user — just synthesize what you already know.
+When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+This skill takes the current conversation context and established project evidence and produces a specification.
+Synthesize what is already known rather than reopening the discussion.
+The specification is a knowledge deliverable and does not authorize implementation.
+
+Under Firstmate, a project tracker is optional for drafting.
+Publication requires an explicit captain request for that outward-facing artifact.
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
+1. Use project evidence already established in the conversation or commission a Firstmate planning scout when codebase facts are still required.
+Use the project's domain glossary vocabulary throughout the spec and respect relevant ADRs.
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+2. Sketch the seams at which the feature will be tested.
+Prefer existing seams, use the highest practical seam, and minimize the number of seams.
+Present any unresolved seam as a captain decision before finalizing the specification.
 
-Check with the user that these seams match their expectations.
-
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the specification using the template below.
+Return it in chat or the requested Firstmate planning artifact by default.
+When the captain explicitly requested publication, route publication through the normal project workflow and link the resulting issue or document from Firstmate's durable record.
+Do not label the specification ready for implementation unless the captain separately authorized implementation.
 
 <spec-template>
 

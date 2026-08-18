@@ -1,12 +1,19 @@
 ---
 name: research
-description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
+description: Commission a Firstmate scout to investigate a question against primary sources and produce a cited, self-contained report.
 ---
 
-Spin up a **background agent** to do the research, so you keep working while it reads.
+When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
 
-Its job:
+Commission a Firstmate scout so the investigation runs independently without giving an ad hoc background agent project authority.
 
-1. Investigate the question against **primary sources** — official docs, source code, specs, first-party APIs — not a secondary write-up of them. Follow every claim back to the source that owns it.
-2. Write the findings to a single Markdown file, citing each claim's source.
-3. Save it where the repo already keeps such notes; match the existing convention, and if there is none, put it somewhere sensible and say where.
+The scout must:
+
+1. Investigate the question against primary sources such as official documentation, source code, specifications, and first-party APIs.
+2. Follow every material claim back to the source that owns it.
+3. Distinguish established fact, inference, uncertainty, and recommendation.
+4. Write a self-contained cited report to Firstmate's required scout-report location.
+5. Leave project files and external systems unchanged unless the captain separately authorized those outcomes.
+
+The report may recommend implementation but does not authorize it.
+Firstmate relays the findings and closes or preserves every resulting captain decision through its normal decision process.

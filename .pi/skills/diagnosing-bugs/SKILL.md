@@ -3,11 +3,16 @@ name: diagnosing-bugs
 description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
 ---
 
+When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
+
 # Diagnosing Bugs
 
-A discipline for hard bugs. Skip phases only when explicitly justified.
+A discipline for hard bugs.
+Skip phases only when explicitly justified.
+Under Firstmate, a request to diagnose produces a scout report unless the captain also authorized implementation.
+A diagnosis-only scout may use reversible experiments in its isolated scratch copy to prove causality, but it does not ship the fix.
 
-When exploring the codebase, read `CONTEXT.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
+When exploring the codebase, read `CONTEXT.md` when present and check relevant ADRs.
 
 ## Redact
 
@@ -95,7 +100,9 @@ Each hypothesis must be **falsifiable**: state the prediction it makes.
 
 If you cannot state the prediction, the hypothesis is a vibe — discard or sharpen it.
 
-**Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it — proceed with your ranking if the user is AFK.
+Record the ranked list in the scout report before testing.
+When captain-held domain knowledge could materially change the investigation, route one concise question through Firstmate.
+Otherwise proceed with the ranking and preserve the evidence for later review.
 
 ## Phase 4 — Instrument
 
@@ -111,9 +118,11 @@ Tool preference:
 
 **Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
 
-## Phase 5 — Fix + regression test
+## Phase 5 - Prove the cause, then fix only when authorized
 
-Write the regression test **before the fix** — but only if there is a **correct seam** for it.
+Use the minimized loop and one-variable experiments to prove the causal explanation rather than stopping at correlation.
+For a diagnosis-only request, restore temporary experiments, document the proven cause, recommend the smallest correction and regression seam, and stop without shipping a fix.
+For an implementation-authorized request, write the regression test **before the fix**, but only if there is a **correct seam** for it.
 
 A correct seam is one where the test exercises the **real bug pattern** as it occurs at the call site. If the only available seam is too shallow (single-caller test when the bug needs multiple callers, unit test that can't replicate the chain that triggered the bug), a regression test there gives false confidence.
 

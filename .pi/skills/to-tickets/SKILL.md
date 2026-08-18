@@ -1,14 +1,17 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker — edges as text in one file per ticket locally, or native blocking links on a real tracker.
+description: Break an agreed plan or specification into manageable tracer-bullet work items with acceptance criteria and genuine blocking edges, recorded in Firstmate's work queue by default.
 disable-model-invocation: true
 ---
 
+When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
+
 # To Tickets
 
-Break a plan, spec, or conversation into a set of **tickets** — tracer-bullet vertical slices, each declaring the tickets that **block** it.
+Break an agreed plan, specification, or conversation into **work items** that use tracer-bullet vertical slices and declare their genuine **blocking edges**.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+Under Firstmate, its durable work queue is the default tracker.
+External issue publication is an additional outcome that requires an explicit captain request.
 
 ## Process
 
@@ -39,9 +42,10 @@ Give each ticket its **blocking edges** — the other tickets that must complete
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change — rename a column, retype a shared symbol — whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket — green is promised only there.
 
-### 4. Quiz the user
+### 4. Confirm the decomposition
 
-Present the proposed breakdown as a numbered list. For each ticket, show:
+Present the proposed breakdown as a numbered list.
+For each work item, show:
 
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
@@ -53,18 +57,20 @@ Ask the user:
 - Are the blocking edges correct — does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
 
-Iterate until the user approves the breakdown.
+Iterate until the captain approves the decomposition.
+That approval confirms the shape of the plan and does not authorize implementation.
 
-### 5. Publish the tickets to the configured tracker
+### 5. Record the work items
 
-Publish the approved tickets. **How** depends on the tracker `/setup-matt-pocock-skills` configured — the tickets are the same either way, only the shape of the blocking edges changes:
+Record every approved work item and blocking edge in Firstmate's durable work queue.
+Keep only genuine blockers so every independent frontier item can proceed concurrently once implementation is authorized.
 
-- **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below — one ticket per file, never a single combined file.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking / sub-issue relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. Apply the `ready-for-agent` triage label unless instructed otherwise — the tickets are agent-grabbable by construction.
+When the captain explicitly requested external issues, publish them in dependency order through the normal project workflow, use native blocking links where available, and link those issues from the corresponding Firstmate records.
+Do not create `.scratch` ticket files or external issues by default.
+Do not close or modify a parent issue unless the captain explicitly included that outcome.
 
-Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
-
-Do NOT close or modify any parent issue.
+Work the **frontier** after implementation is authorized: any item whose blockers are complete can proceed.
+For a purely linear chain, that means top to bottom.
 
 <local-ticket-template>
 
@@ -74,7 +80,7 @@ Do NOT close or modify any parent issue.
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None — can start immediately".
 
-**Status:** ready-for-agent
+**Status:** proposed
 
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2

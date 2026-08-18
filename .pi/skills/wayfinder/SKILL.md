@@ -4,6 +4,15 @@ description: Plan a huge chunk of work — more than one agent session can hold 
 disable-model-invocation: true
 ---
 
+When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
+
+## Firstmate guard
+
+This upstream workflow assumes direct ownership of issue-tracker state, ticket claims, project artifacts, and subagents.
+Under Firstmate, use its destination, frontier, fog-of-war, and one-decision-per-session methods inside a planning scout.
+Keep the scout report and Firstmate decision records authoritative unless the captain explicitly requests an external map and issue mutations.
+Do not flow directly from a resolved map into implementation; return to `/to-spec`, `/to-tickets`, and separate implementation authorization.
+
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision tickets** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
 
 The destination varies per effort, and naming it is the first act of charting — it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic — engineering work, course content, whatever fits the shape.

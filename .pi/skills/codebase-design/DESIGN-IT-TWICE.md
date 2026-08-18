@@ -1,44 +1,47 @@
 # Design It Twice
 
-When the user wants to explore alternative interfaces for a chosen deepening candidate, use this parallel sub-agent pattern. Based on "Design It Twice" (Ousterhout) — your first idea is unlikely to be the best.
+When the captain wants alternative interfaces for a chosen deepening candidate, use parallel Firstmate planning scouts.
+The method follows Ousterhout's "Design It Twice" principle because the first plausible interface is unlikely to be the strongest.
 
-Uses the vocabulary in [SKILL.md](SKILL.md) — **module**, **interface**, **seam**, **adapter**, **leverage**.
+Use the vocabulary in [SKILL.md](SKILL.md): **module**, **interface**, **seam**, **adapter**, **leverage**, and **locality**.
+The result is a knowledge deliverable and does not authorize implementation.
 
 ## Process
 
 ### 1. Frame the problem space
 
-Before spawning sub-agents, write a user-facing explanation of the problem space for the chosen candidate:
+Before dispatch, write a captain-facing explanation of the problem space:
 
-- The constraints any new interface would need to satisfy
-- The dependencies it would rely on, and which category they fall into (see [DEEPENING.md](DEEPENING.md))
-- A rough illustrative code sketch to ground the constraints — not a proposal, just a way to make the constraints concrete
+- The constraints every interface must satisfy.
+- The dependencies involved and their categories from [DEEPENING.md](DEEPENING.md).
+- A rough illustrative code sketch that makes the constraints concrete without proposing a winner.
 
-Show this to the user, then immediately proceed to Step 2. The user reads and thinks while the sub-agents work in parallel.
+Present that explanation, then proceed with every independent design scout unless the captain changes the scope.
 
-### 2. Spawn sub-agents
+### 2. Commission independent design scouts
 
-Spawn 3+ sub-agents in parallel. Each must produce a **radically different** interface for the deepened module.
+Use Firstmate's normal scout dispatch and supervision procedure to commission at least three independent designs.
+Give each scout the same project evidence and vocabulary but a different design constraint:
 
-Prompt each sub-agent with a separate technical brief (file paths, coupling details, dependency category from [DEEPENING.md](DEEPENING.md), what sits behind the seam). The brief is independent of the user-facing problem-space explanation in Step 1. Give each agent a different design constraint:
+- Scout 1 minimizes the interface and aims for one to three entry points with high leverage.
+- Scout 2 maximizes flexibility across the accepted use cases and extension needs.
+- Scout 3 optimizes for the most common caller and makes the default path trivial.
+- Scout 4, when relevant, designs ports and adapters for cross-seam dependencies.
 
-- Agent 1: "Minimize the interface — aim for 1–3 entry points max. Maximise leverage per entry point."
-- Agent 2: "Maximise flexibility — support many use cases and extension."
-- Agent 3: "Optimise for the most common caller — make the default case trivial."
-- Agent 4 (if applicable): "Design around ports & adapters for cross-seam dependencies."
+Each scout report must provide:
 
-Include both [SKILL.md](SKILL.md) vocabulary and CONTEXT.md vocabulary in the brief so each sub-agent names things consistently with the architecture language and the project's domain language.
+1. The interface, including types, methods, parameters, invariants, ordering, and error modes.
+2. A usage example showing how callers use it.
+3. The implementation complexity hidden behind the seam.
+4. The dependency and adapter strategy from [DEEPENING.md](DEEPENING.md).
+5. The trade-offs in depth, leverage, locality, and seam placement.
 
-Each sub-agent outputs:
-
-1. Interface (types, methods, params — plus invariants, ordering, error modes)
-2. Usage example showing how callers use it
-3. What the implementation hides behind the seam
-4. Dependency strategy and adapters (see [DEEPENING.md](DEEPENING.md))
-5. Trade-offs — where leverage is high, where it's thin
+The scouts leave project files unchanged.
 
 ### 3. Present and compare
 
-Present designs sequentially so the user can absorb each one, then compare them in prose. Contrast by **depth** (leverage at the interface), **locality** (where change concentrates), and **seam placement**.
-
-After comparing, give your own recommendation: which design you think is strongest and why. If elements from different designs would combine well, propose a hybrid. Be opinionated — the user wants a strong read, not a menu.
+Present the designs sequentially so the captain can absorb each one.
+Compare them in prose by depth, locality, seam placement, and fit to the accepted constraints.
+Recommend the strongest design and explain why.
+When a hybrid is stronger, name exactly which elements combine and why they remain coherent.
+Route any resulting implementation or project-documentation work through a separate Firstmate authorization and project task.

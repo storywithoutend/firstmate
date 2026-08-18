@@ -46,15 +46,51 @@
         "wayfinder/SKILL.md"
       ],
       "change": "Rendered illustrative paths inside fenced examples as code instead of live Markdown links so repository link validation does not treat placeholders as files."
+    },
+    {
+      "files": [
+        "FIRSTMATE-COMPATIBILITY.md",
+        "*/SKILL.md"
+      ],
+      "change": "Added one Firstmate compatibility owner and a pointer from every installed skill so Matt's methods remain subordinate to Firstmate project authority and durable lifecycle rules."
+    },
+    {
+      "files": [
+        "ask-matt/SKILL.md",
+        "code-review/SKILL.md",
+        "codebase-design/DESIGN-IT-TWICE.md",
+        "codebase-design/SKILL.md",
+        "diagnosing-bugs/SKILL.md",
+        "domain-modeling/SKILL.md",
+        "grill-with-docs/SKILL.md",
+        "grilling/SKILL.md",
+        "handoff/SKILL.md",
+        "implement/SKILL.md",
+        "improve-codebase-architecture/SKILL.md",
+        "prototype/SKILL.md",
+        "research/SKILL.md",
+        "resolving-merge-conflicts/SKILL.md",
+        "setup-matt-pocock-skills/SKILL.md",
+        "tdd/SKILL.md",
+        "teach/SKILL.md",
+        "to-questionnaire/SKILL.md",
+        "to-spec/SKILL.md",
+        "to-tickets/SKILL.md",
+        "triage/SKILL.md",
+        "wayfinder/SKILL.md",
+        "wizard/SKILL.md"
+      ],
+      "change": "Adapted direct subagent, project-write, issue-tracker, implementation, review, context-reset, merge-conflict, teaching-workspace, and credential mechanics to Firstmate discussion, scout, work-queue, delivery, and approval ownership."
     }
   ],
   "safetyReview": {
     "reviewed": true,
     "notes": [
-      "The installed skills match upstream except for the documented fenced-example link edits and remain subordinate to the repository AGENTS.md.",
-      "Some skills instruct agents to create commits, mutate issue trackers, run parallel or background agents, or handle credentials; Firstmate approval, merge, discard, security, and tool-routing boundaries still apply.",
-      "The bundled shell templates were reviewed but not executed.",
-      "setup-matt-pocock-skills was installed but not executed."
+      "The installed skills retain upstream methods while the documented local compatibility edits adapt their orchestration to the repository AGENTS.md.",
+      "Discussion and decomposition remain separate from implementation authorization.",
+      "Project investigation, planning, code, review, and project-file changes route through Firstmate scouts or workers rather than direct primary-session mutation.",
+      "setup-matt-pocock-skills, triage, and wayfinder remain guarded because their upstream workflows assume direct ownership of project or issue-tracker state.",
+      "The bundled shell templates were reviewed but not executed."
     ]
   }
 }

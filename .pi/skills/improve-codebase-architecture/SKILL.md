@@ -4,9 +4,13 @@ description: Scan a codebase for deepening opportunities, present them as a visu
 disable-model-invocation: true
 ---
 
+When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
+
 # Improve Codebase Architecture
 
-Surface architectural friction and propose **deepening opportunities** — refactors that turn shallow modules into deep ones. The aim is testability and AI-navigability.
+Surface architectural friction and propose **deepening opportunities** that turn shallow modules into deep ones.
+The aim is testability and AI-navigability.
+Under Firstmate, this is a knowledge-only architecture scout and does not authorize a refactor.
 
 This command is _informed_ by the project's domain model and built on a shared design vocabulary:
 
@@ -24,7 +28,8 @@ This command is _informed_ by the project's domain model and built on a shared d
 
 Read the project's domain glossary (`CONTEXT.md`) and any ADRs in the area you're touching first.
 
-Then spawn a sub-agent to walk the codebase. Don't follow rigid heuristics — explore organically and note where you experience friction:
+Commission one Firstmate scout to perform the codebase walk and produce the required report.
+Inside that scout, explore organically rather than starting another ad hoc subagent, and note where understanding creates friction:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow** — interface nearly as complex as the implementation?
@@ -63,9 +68,9 @@ Do NOT propose interfaces yet. After the file is written, ask the user: "Which o
 
 Once the user picks a candidate, call the Skill tool with "grilling" to walk the decision tree with them — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
 
-Side effects happen inline as decisions crystallize — call the Skill tool with "domain-modeling" to keep the domain model current as you go:
+As decisions crystallize, call the Skill tool with `domain-modeling` to sharpen the proposed project language without editing project files inline:
 
-- **Naming a deepened module after a concept not in `CONTEXT.md`?** Add the term to `CONTEXT.md`. Create the file lazily if it doesn't exist.
-- **Sharpening a fuzzy term during the conversation?** Update `CONTEXT.md` right there.
-- **User rejects the candidate with a load-bearing reason?** Offer an ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Only offer when the reason would actually be needed by a future explorer to avoid re-suggesting the same thing — skip ephemeral reasons ("not worth it right now") and self-evident ones.
-- **Want to explore alternative interfaces for the deepened module?** Call the Skill tool with "codebase-design" and use its design-it-twice parallel sub-agent pattern.
+- **Naming a deepened module after a concept not in `CONTEXT.md`?** Propose the exact glossary entry in the report.
+- **Sharpening a fuzzy term during the conversation?** Capture the replacement term and its definition in the report.
+- **Captain rejects the candidate with a load-bearing reason?** Offer an ADR as a separately authorized documentation outcome only when future reviewers would need that reason to avoid repeating the proposal.
+- **Want to explore alternative interfaces for the deepened module?** Call the Skill tool with `codebase-design` and use its Design It Twice Firstmate scout pattern.

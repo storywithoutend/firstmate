@@ -1,7 +1,12 @@
 ---
 name: grill-with-docs
-description: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
+description: A relentless Firstmate discussion that sharpens project terminology and proposes glossary or ADR changes without editing project files inline.
 disable-model-invocation: true
 ---
 
-Call the Skill tool twice, for "grilling" and "domain-modeling".
+When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
+
+Call the Skill tool with `grilling` for the captain-facing discussion.
+Call the Skill tool with `domain-modeling` to challenge vocabulary, stress-test scenarios, and identify glossary or ADR outcomes.
+Capture proposed documentation changes in the discussion summary.
+Route accepted `CONTEXT.md` and ADR changes through a separately authorized Firstmate project task rather than editing project files from the primary session.
