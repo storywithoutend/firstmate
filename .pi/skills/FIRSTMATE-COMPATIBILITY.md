@@ -10,6 +10,7 @@ The Matt skill supplies its discussion, design, decomposition, testing, or revie
 - Firstmate routes project-specific investigation, planning, implementation, review, and project-file changes to a scout, worker, or fitting second mate through the normal Firstmate lifecycle.
 - A discussion, diagnosis, prototype, review, plan, recommendation, spec, or ticket breakdown is a knowledge deliverable until the captain separately authorizes implementation.
 - A Matt skill's request for a subagent or background agent maps to Firstmate's normal scout or worker dispatch and supervision procedure.
+- `.pi/settings.json` disables the `pi-subagents` package's extension, skill, and bundled prompts for this repository so ad-hoc subagent spawning cannot bypass that procedure; it carries no machine-specific paths, and per-machine skill choices stay in each captain's own Pi configuration.
 - A Matt skill's request to edit project documentation maps to a project change after the captain authorizes that documentation outcome.
 - Firstmate's durable work queue and scout reports remain authoritative for work and investigation state.
 - Publishing or changing external issues is an additional outward-facing result and occurs only when the captain explicitly requests it.

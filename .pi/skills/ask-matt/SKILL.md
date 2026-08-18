@@ -70,6 +70,8 @@ Use a Firstmate scout when a bounded question can be answered independently.
 Use `/handoff` only when portability to another agent, directory, or colleague is the goal.
 Use `/stow` before a Firstmate context reset or compaction so durable knowledge and open work remain recorded.
 
+[PHASE-BOUNDARIES.md](./PHASE-BOUNDARIES.md) holds the ordered decision tree and the primary-versus-secondary-source trade behind these four moves.
+
 ## Setup
 
 Do not run `/setup-matt-pocock-skills` literally from the Firstmate primary repository.

@@ -1,6 +1,6 @@
 ---
 name: teach
-description: Teach the captain a new skill or concept in a private Firstmate teaching workspace.
+description: Teach the captain a new skill or concept in a captain-chosen private teaching workspace.
 disable-model-invocation: true
 argument-hint: "What would you like to learn about?"
 ---
@@ -11,10 +11,11 @@ The captain has asked to learn something over multiple sessions.
 
 ## Teaching Workspace
 
-Create or resume a private workspace under this Firstmate home's `data/teaching/<topic-slug>/` directory.
-Do not treat the Firstmate repository root or a project repository as the teaching workspace.
-If the captain explicitly wants a committed course or project artifact, route that outcome through the normal project workflow.
-The private teaching workspace captures learning state in these files:
+Ask the captain to choose or confirm a dedicated workspace directory for this topic before writing anything, and resume that directory on later sessions.
+It must sit outside the Firstmate repository and outside every project repository, so teaching material never becomes untracked clutter or an unauthorized project change.
+Do not invent a location: if the captain has not named one, ask, and wait for the answer.
+If the captain explicitly wants a committed course or project artifact instead, route that outcome through the normal project workflow.
+The teaching workspace captures learning state in these files:
 
 - `MISSION.md`: A document capturing the _reason_ the user is interested in the topic. This should be used to ground all teaching. Use the format in [MISSION-FORMAT.md](./MISSION-FORMAT.md).
 - `./reference/*.html`: A directory of reference materials. These are the compressed learnings from the lessons - cheat sheets, reference algorithms, syntax, yoga poses, glossaries. They are the raw units of learning. They should be beautiful documents which print out well, and are designed for quick reference.

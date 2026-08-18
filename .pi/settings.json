@@ -19,17 +19,5 @@
         "-prompts/review-loop.md"
       ]
     }
-  ],
-  "skills": [
-    "/Users/davidchu/.pi/agent/skills/llmwiki-hunt/SKILL.md",
-    "-/Users/davidchu/.pi/agent/skills/llmwiki-hunt/SKILL.md",
-    "/Users/davidchu/.pi/agent/skills/llmwiki-ingest/SKILL.md",
-    "-/Users/davidchu/.pi/agent/skills/llmwiki-ingest/SKILL.md",
-    "/Users/davidchu/.pi/agent/skills/llmwiki-lint/SKILL.md",
-    "-/Users/davidchu/.pi/agent/skills/llmwiki-lint/SKILL.md",
-    "/Users/davidchu/.pi/agent/skills/llmwiki-query/SKILL.md",
-    "-/Users/davidchu/.pi/agent/skills/llmwiki-query/SKILL.md",
-    "/Users/davidchu/.pi/agent/skills/llmwiki-setup/SKILL.md",
-    "-/Users/davidchu/.pi/agent/skills/llmwiki-setup/SKILL.md"
   ]
 }

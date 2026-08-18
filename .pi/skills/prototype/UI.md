@@ -97,12 +97,14 @@ Surface the URL (and the `?variant=` keys). The user will flip through whenever 
 
 ### 6. Capture the answer and clean up
 
-Once a variant has won, capture the answer — which variant and why — then capture the prototype the way the [SKILL](SKILL.md) describes. Fold the winner into the real code and move the rest onto the throwaway branch, not into main:
+Once a variant has won, capture the answer — which variant and why — then capture the prototype the way the [SKILL](SKILL.md) describes. The full set of variants stays in the scout's scratch copy and is the primary source, so record where it lives in the scout report rather than deleting it. Do not fold anything into project code or publish a prototype branch here; that is a separate implementation or artifact authorization.
 
-- **Sub-shape A** — fold the winner into the existing page; drop the losing variants and the switcher from main.
-- **Sub-shape B** — promote the winning variant to a real route; drop the throwaway route and the switcher from main.
+Describe the intended production change in the scout report so a later authorized implementation can carry it out:
 
-The full set of variants is the primary source, so it lands on the throwaway branch, not the bin — variant components and the switcher left in the main branch rot fast and confuse the next reader.
+- **Sub-shape A** — the winning variant replaces the existing page's rendering; the losing variants and the switcher never reach the project.
+- **Sub-shape B** — the winning variant becomes a real route; the throwaway route and the switcher never reach the project.
+
+Variant components and a switcher left behind in project code rot fast and confuse the next reader, so the authorized implementation rewrites the winner properly instead of promoting the prototype code.
 
 ## Anti-patterns
 
