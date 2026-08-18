@@ -29,12 +29,12 @@ Nothing here overrides `AGENTS.md`. A phase boundary is a context decision, not 
 
 ## Primary and secondary sources
 
-Every move except **Continue** turns a **primary source** into a **secondary source** — the session as it happened, replaced by a record of it. The trade is always the same shape:
+Every move that ends this session's context turns a **primary source** into a **secondary source** — the session as it happened, replaced by a record of it. Commissioning a scout is not one of them: this session keeps its primary context and gains a report. The trade for the two lossy moves is always the same shape:
 
 | Source | Information | Noise | Room to move |
 | ------ | ----------- | ----- | ------------ |
-| Primary (Continue) | Full | Lots | Little |
-| Secondary (scout report, `/handoff`, `/stow` + reset) | Lossy | Less | Lots |
+| Primary (Continue, with or without a scout) | Full | Lots | Little |
+| Secondary (`/handoff`, `/stow` + reset) | Lossy | Less | Lots |
 
 This is why question 1 comes first. You only pay the lossiness when staying costs more than it saves.
 

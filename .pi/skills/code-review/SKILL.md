@@ -12,7 +12,7 @@ Commission a Firstmate review scout to assess the diff between `HEAD` and the su
 - **Standards** — does the code conform to this repo's documented coding standards?
 - **Spec** — does the code faithfully implement the originating issue / spec?
 
-The scout keeps the two axes analytically independent so neither pollutes the other's evidence, and reports both back for aggregation here.
+The scout keeps the two axes separate — neither may rerank or suppress the other — and reports both back for aggregation here.
 The primary session does not spawn its own review agents; the scout is dispatched through Firstmate's normal scout lifecycle.
 
 If the repository documents an issue-tracker workflow (commonly `docs/agents/issue-tracker.md`), the scout follows it to fetch the originating issue.

@@ -976,6 +976,12 @@ families_for_changed_path() {
     .agents/skills/*/SKILL.md)
       printf '%s\n' pure-contract-unit
       ;;
+    .pi/skills/*)
+      # Locally installed agent-runtime skill surfaces. Their prose is validated
+      # by tests/fm-documentation-audiences.test.sh, the same inventory check
+      # that maps .agents/skills above, so they resolve to the same family.
+      printf '%s\n' pure-contract-unit
+      ;;
     .github/workflows/ci.yml|.no-mistakes.yaml)
       printf '%s\n' pure-contract-unit
       printf '%s\n' real-herdr-gated
@@ -1016,7 +1022,7 @@ families_for_changed_path() {
     tests/*)
       printf '%s\n' "__unmapped__:$path"
       ;;
-    README.md|LICENSE|assets/*|docs/*|.gitignore)
+    README.md|LICENSE|assets/*|docs/*|.gitignore|skills-lock.json)
       ;;
     *)
       families_for_test_reference "$path" \

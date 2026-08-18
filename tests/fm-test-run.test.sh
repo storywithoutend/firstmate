@@ -120,8 +120,12 @@ init_changed_fixture_repo() {
   printf '# .claude/settings.json\n# .pi/extensions/fm-primary-turnend-guard.ts\n' \
     >>"$repo/tests/fm-cd-pretool-check.test.sh"
   printf '# .pi/extensions/fm-primary-pi-watch.ts\n' >>"$repo/tests/fm-pi-watch-extension.test.sh"
-  mkdir -p "$repo/.agents/skills/example" "$repo/.claude" "$repo/.pi/extensions" "$repo/src"
+  mkdir -p "$repo/.agents/skills/example" "$repo/.claude" "$repo/.pi/extensions" \
+    "$repo/.pi/skills/example/agents" "$repo/src"
   : >"$repo/.agents/skills/example/SKILL.md"
+  : >"$repo/.pi/skills/example/SKILL.md"
+  : >"$repo/.pi/skills/example/agents/openai.yaml"
+  : >"$repo/skills-lock.json"
   : >"$repo/.claude/settings.json"
   : >"$repo/.pi/extensions/fm-primary-pi-watch.ts"
   : >"$repo/.pi/extensions/fm-primary-turnend-guard.ts"
@@ -170,6 +174,15 @@ test_changed_dependency_selection_and_unmapped_failure() {
   git -C "$repo" add .agents .claude .pi
   git -C "$repo" -c user.name=test -c user.email=test@example.invalid commit -qm non-bin-source-change
 
+  # Locally installed agent-runtime skill surfaces resolve to the same family as
+  # .agents/skills instead of failing closed, whatever their file type.
+  printf '\n' >>"$repo/.pi/skills/example/SKILL.md"
+  printf '\n' >>"$repo/.pi/skills/example/agents/openai.yaml"
+  listed=$(cd "$repo" && bin/fm-test-run.sh --list --changed --base HEAD)
+  assert_contains "$listed" "tests/fm-ask-user-authority.test.sh" "installed skill source selects pure contract coverage"
+  git -C "$repo" add .pi
+  git -C "$repo" -c user.name=test -c user.email=test@example.invalid commit -qm installed-skill-change
+
   printf '\n' >>"$repo/src/unmapped.ts"
   set +e
   (cd "$repo" && bin/fm-test-run.sh --list --changed --base HEAD) >"$tmp/out" 2>"$tmp/err"
@@ -188,6 +201,7 @@ test_empty_selection_emits_summary() {
   repo="$tmp/repo"
   init_changed_fixture_repo "$repo"
   printf 'documentation only\n' >"$repo/README.md"
+  printf '{}\n' >"$repo/skills-lock.json"
   out=$(cd "$repo" && bin/fm-test-run.sh --changed --base HEAD --json "$tmp/artifacts/timing.json" 2>"$tmp/err") \
     || fail "empty valid changed selection must pass"
   [ "$out" = "FM_TEST_SUMMARY total=0 failed=0 skipped_gate=0 duration_ms=0" ] \
@@ -201,7 +215,7 @@ assert doc["scripts"] == []
 assert doc["families"] == []
 ' "$json" || { rm -rf "$tmp"; fail "empty selection JSON summary is wrong"; }
   rm -rf "$tmp"
-  pass "empty changed selection emits deterministic text and JSON summaries"
+  pass "provenance-only and documentation-only changes select nothing and still summarize"
 }
 
 test_timing_markers_and_json() {
