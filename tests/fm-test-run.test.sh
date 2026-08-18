@@ -174,6 +174,16 @@ test_changed_dependency_selection_and_unmapped_failure() {
   git -C "$repo" add .agents .claude .pi
   git -C "$repo" -c user.name=test -c user.email=test@example.invalid commit -qm non-bin-source-change
 
+  # A tracked PreToolUse adapter on its own. Its live family is opt-in and
+  # skipped by default, so without portable coverage this edit would select
+  # nothing that actually runs.
+  printf '\n' >>"$repo/.pi/extensions/fm-primary-turnend-guard.ts"
+  listed=$(cd "$repo" && bin/fm-test-run.sh --list --changed --base HEAD)
+  assert_contains "$listed" "tests/fm-ask-user-authority.test.sh" \
+    "a guard adapter alone selects portable coverage, not only the opt-in live family"
+  git -C "$repo" add .pi
+  git -C "$repo" -c user.name=test -c user.email=test@example.invalid commit -qm adapter-only-change
+
   # Locally installed agent-runtime skill surfaces resolve to the same family as
   # .agents/skills instead of failing closed, whatever their file type.
   printf '\n' >>"$repo/.pi/skills/example/SKILL.md"

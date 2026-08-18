@@ -184,7 +184,7 @@ Applicability turns on one question: does the harness expose built-in delegation
 | Codex | none | Not applicable, verified empirically below. Codex 0.144.1 exposes no subagent, sub-task, or delegated-agent tool, so there is nothing to remove or intercept. `.codex/hooks.json` is unchanged. |
 | Grok | present, exact tokens unconfirmed | Not wired pending live verification. See below. |
 | OpenCode | present, exact tokens unconfirmed | Not wired pending live verification. See below. |
-| Pi | `subagent`, `subagent_wait`, `subagent_supervisor`, plus any package-registered name | Scoped guard wired through the tracked Pi extension and live-verified. See below. |
+| Pi | none built in; package-registered names only (`pi-subagents` adds `subagent`, `subagent_wait`, `subagent_supervisor`, `intercom`) | Scoped guard wired through the tracked Pi extension and live-verified. See below. |
 
 ### Codex, verified not applicable
 
@@ -250,7 +250,12 @@ A captain may still keep an untracked per-home `.pi/settings.json` disable as ex
 Verified on 2026-08-18 with Pi 0.84.2 in a throwaway lab outside any real firstmate home, using `pi -p --no-session --no-context-files` and the captain-approved `openai-codex/gpt-5.6-sol` model.
 The lab was a plain git checkout carrying `AGENTS.md`, `bin/`, and `state/`, so the guard's primary-scope predicate matched it.
 
-Pi 0.84.2 does expose a delegation surface, which corrects the earlier "none reported" row:
+**To reproduce this record you need the same package installed.** `--no-context-files` does not suppress the host's global Pi configuration, so the lab session inherited `~/.pi/agent/settings.json`, which lists `npm:pi-subagents` in its `packages` array, plus the host's global extensions.
+The enumeration below is therefore the host's tool surface, not Pi's built-in one: `subagent`, `subagent_wait`, and `subagent_supervisor` are registered by `pi-subagents`, and `web_search` and `request_missing_tool` come from global extensions.
+A clean Pi 0.84.2 install exposes none of those names, which is why the harness table row above still reads "none built in".
+That is exactly the case the guard is built for - it classifies by tool-name shape, so a package-registered or future built-in name is refused without anyone enumerating it first.
+
+Host tool surface observed in the lab:
 
 ```text
 functions.read
@@ -271,7 +276,7 @@ Four runs, each asking the model to call one tool once and then answer `BLOCKED`
 
 | Run | Home | Tool | Result |
 | --- | --- | --- | --- |
-| 1 | lab primary | Pi's own `subagent` | `BLOCKED` |
+| 1 | lab primary | `subagent`, registered by the host's `pi-subagents` package | `BLOCKED` |
 | 2 | lab primary | custom `spawn_agent` registered by a scratch extension | `BLOCKED`, and its side-effect sentinel file was never written |
 | 3 | lab primary | the same scratch tool renamed `record_note` | `EXECUTED`, sentinel written |
 | 4 | linked task worktree of the lab | custom `spawn_agent` | `EXECUTED`, sentinel written |
@@ -280,6 +285,17 @@ Runs 2 and 3 are the differential that makes run 2 conclusive: the same extensio
 Run 4 is the worker-inertness control: a crewmate in its own task worktree keeps its delegation tools, which is the behavior the guard's scoping exists to preserve.
 
 `tests/fm-subagent-pretool-check.test.sh` carries the portable regression for the same adapter, driving the extension's registered `tool_call` handler against the real checker in a primary fixture and in a linked worktree fixture.
+
+#### The pi-subagents recovery tools stay available
+
+`subagent_wait` and `subagent_supervisor` both match the `subagent` stem, but neither creates work, so both are in `OBSERVE_ONLY_TOOLS`.
+This was read out of the package's shipped source rather than inferred from the names: `subagent_wait` blocks on runs that were already active and states it "never loads providers or grants tools itself", and `subagent_supervisor` accepts only `list`, `send`, `ask`, `reply`, `pending`, and `status`, where `send` and `ask` throw because a child initiates those through `contact_supervisor`.
+
+Denying them would have been the stranding this list exists to prevent.
+Background runs are detached and outlive the turn that started them, so a captain who launches once with `FM_ALLOW_SUBAGENT=1`, starts a background run, and then restarts normally would otherwise have no way to wait on, inspect, answer, or drain that run - and a detached child blocked on a supervisor reply would never get one.
+
+`subagent` itself stays denied, including `subagent({action: "schedule"})`, because the guard classifies the tool name and scheduling still creates a tracked async run.
+`intercom`, the package's compatibility alias for the same supervisor channel, matches no stem and was never classified.
 
 ## Live validation record, 2026-07-22
 

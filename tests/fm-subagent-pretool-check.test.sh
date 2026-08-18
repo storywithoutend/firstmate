@@ -34,6 +34,17 @@ PRESERVED_TOOLS='Bash Edit Read Write Skill ToolSearch WebFetch WebSearch Notebo
 # runnable work, so the guard's plan-only exclusion must allow them.
 PLAN_ONLY_TOOLS='TaskCreate TaskUpdate'
 
+# The third-party pi-subagents package registers these under Pi. subagent
+# creates runnable work and must stay denied; the other two only wait on,
+# inspect, or answer work that is already running, so denying them would strand
+# a detached run started earlier under the escape hatch.
+PI_SUBAGENT_CREATION_TOOLS='subagent'
+PI_SUBAGENT_RECOVERY_TOOLS='subagent_wait subagent_supervisor'
+
+# Names that merely contain a recovery name, so the recovery carve-out has to be
+# exact rather than a prefix or substring match.
+PI_SUBAGENT_RECOVERY_NEAR_MISSES='subagent_waiter subagent_supervisor_spawn presubagent_wait subagent_wait_agent'
+
 # Names the plan-only exclusion must NOT release. Five of them contain a
 # plan-only name as a substring and would be let through by a substring rather
 # than exact-name match; bare Task is what a shortened entry of "task" would
@@ -122,6 +133,22 @@ test_guard_allows_session_local_todo_tools() {
     expect_allow "session-local todo tool" "$tool"
   done
   pass "the guard leaves the session-local todo list alone"
+}
+
+test_pi_subagent_creation_denied_recovery_preserved() {
+  local tool
+  for tool in $PI_SUBAGENT_CREATION_TOOLS; do
+    expect_deny "pi-subagents creation tool" "$tool"
+  done
+  # subagent({action:"schedule"}) defers a launch, but the tool name the guard
+  # classifies is the same one, so scheduling is refused with it.
+  for tool in $PI_SUBAGENT_RECOVERY_TOOLS; do
+    expect_allow "pi-subagents recovery tool" "$tool"
+  done
+  for tool in $PI_SUBAGENT_RECOVERY_NEAR_MISSES; do
+    expect_deny "pi-subagents recovery near miss" "$tool"
+  done
+  pass "pi-subagents creation stays denied while waiting, inspecting, and replying stay available"
 }
 
 test_plan_only_exclusion_is_exact_name() {
@@ -338,6 +365,19 @@ test_pi_extension_blocks_delegation_tools_only_in_a_primary_home() {
   result=$(drive_pi_tool_call "$repo" read) || fail "read tool_call failed: $result"
   [ "$result" = "{}" ] || fail "an ordinary Pi tool must not be blocked, got: $result"
 
+  # The same adapter must leave the recovery path open, or a detached run
+  # started under the escape hatch could never be drained from a later primary.
+  result=$(drive_pi_tool_call "$repo" subagent) \
+    || fail "subagent tool_call failed: $result"
+  case "$result" in
+    *'"block":true'*) : ;;
+    *) fail "the pi-subagents creation tool must be blocked, got: $result" ;;
+  esac
+  for tool in $PI_SUBAGENT_RECOVERY_TOOLS; do
+    result=$(drive_pi_tool_call "$repo" "$tool") || fail "$tool tool_call failed: $result"
+    [ "$result" = "{}" ] || fail "$tool must stay available to drain running work, got: $result"
+  done
+
   git -C "$repo" worktree add -q -b pi-fixture-child "$child"
   install_pi_guard_fixture "$child"
   result=$(drive_pi_tool_call "$child" spawn_agent) \
@@ -350,6 +390,7 @@ test_guard_denies_every_currently_known_delegation_tool
 test_guard_denies_hypothetical_future_tools
 test_guard_allows_ordinary_and_observe_only_tools
 test_guard_allows_session_local_todo_tools
+test_pi_subagent_creation_denied_recovery_preserved
 test_plan_only_exclusion_is_exact_name
 test_guard_never_classifies_mcp_tools
 test_deny_message_defers_to_intake_classification

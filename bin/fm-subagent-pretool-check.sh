@@ -63,7 +63,16 @@ DELEGATION_STEMS='agent subagent task workflow cron schedul worktree delegate sp
 # or end it. A local Claude deny list may still remove these from the
 # schema; this shipped guard deliberately stays narrower so it can never be the
 # reason a runaway task cannot be stopped.
-OBSERVE_ONLY_TOOLS='taskoutput taskstop taskget tasklist cronlist bashoutput killshell'
+# subagentwait and subagentsupervisor come from the third-party pi-subagents
+# package rather than from any harness. Verified against its shipped source:
+# subagent_wait blocks on runs that are already active and "never loads
+# providers or grants tools itself", and subagent_supervisor accepts only
+# list/send/ask/reply/pending/status, where send and ask throw because a child
+# initiates those. A detached run started under the FM_ALLOW_SUBAGENT escape
+# hatch outlives the session that started it, so denying these two would leave a
+# later primary unable to inspect, answer, or drain it. The creating tool,
+# subagent, stays denied - including subagent({action:"schedule"}).
+OBSERVE_ONLY_TOOLS='taskoutput taskstop taskget tasklist cronlist bashoutput killshell subagentwait subagentsupervisor'
 
 # Exact lowercase tool names that match a stem above but create no RUNNABLE
 # work. These write only the harness's session-local todo list, which has no
