@@ -185,10 +185,6 @@
       "audience": "agent-runtime"
     },
     {
-      "path": ".pi/skills/FIRSTMATE-COMPATIBILITY.md",
-      "audience": "agent-runtime"
-    },
-    {
       "path": ".pi/skills/ask-matt/PHASE-BOUNDARIES.md",
       "audience": "agent-runtime"
     },

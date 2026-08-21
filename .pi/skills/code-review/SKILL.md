@@ -3,7 +3,7 @@ name: code-review
 description: Produce an explicitly requested standalone Firstmate review since a fixed point along separate Standards and Spec axes.
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 
 This skill is an explicitly requested knowledge-only review.
 Routine implementation review belongs to the project's configured validation path and does not invoke this skill as an additional gate.

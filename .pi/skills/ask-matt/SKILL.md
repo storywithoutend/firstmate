@@ -4,9 +4,9 @@ description: Ask which Matt Pocock method fits a Firstmate discussion, investiga
 disable-model-invocation: true
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
-
 # Ask Matt
+
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 
 Use this router to select Matt Pocock's method while Firstmate keeps authority over project work and delivery.
 

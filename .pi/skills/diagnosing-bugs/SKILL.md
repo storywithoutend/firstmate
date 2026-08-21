@@ -3,9 +3,9 @@ name: diagnosing-bugs
 description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
-
 # Diagnosing Bugs
+
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 
 A discipline for hard bugs.
 Skip phases only when explicitly justified.

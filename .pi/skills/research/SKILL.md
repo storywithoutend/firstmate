@@ -3,7 +3,7 @@ name: research
 description: Commission a Firstmate scout to investigate a question against primary sources and produce a cited, self-contained report.
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 
 Commission a Firstmate scout so the investigation runs independently without giving an ad hoc background agent project authority.
 

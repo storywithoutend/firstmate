@@ -49,10 +49,29 @@
     },
     {
       "files": [
-        "FIRSTMATE-COMPATIBILITY.md",
-        "*/SKILL.md"
+        "ask-matt/SKILL.md",
+        "code-review/SKILL.md",
+        "codebase-design/SKILL.md",
+        "diagnosing-bugs/SKILL.md",
+        "domain-modeling/SKILL.md",
+        "grill-with-docs/SKILL.md",
+        "grilling/SKILL.md",
+        "implement/SKILL.md",
+        "improve-codebase-architecture/SKILL.md",
+        "prototype/SKILL.md",
+        "research/SKILL.md",
+        "resolving-merge-conflicts/SKILL.md",
+        "setup-matt-pocock-skills/SKILL.md",
+        "tdd/SKILL.md",
+        "teach/SKILL.md",
+        "to-questionnaire/SKILL.md",
+        "to-spec/SKILL.md",
+        "to-tickets/SKILL.md",
+        "triage/SKILL.md",
+        "wayfinder/SKILL.md",
+        "wizard/SKILL.md"
       ],
-      "change": "Added one Firstmate compatibility owner and a pointer from every installed skill so Matt's methods remain subordinate to Firstmate project authority and durable lifecycle rules."
+      "change": "Named `AGENTS.md` as the sole owner of Firstmate approval, delegation, project-write, validation, landing, and cleanup authority in each skill whose upstream form would otherwise take that authority. `grill-me`, `handoff`, `wait-what`, and `writing-for-agents` carry no such reminder and stay closest to their upstream form."
     },
     {
       "files": [

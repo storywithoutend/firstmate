@@ -4,9 +4,9 @@ description: Break an agreed plan or specification into manageable tracer-bullet
 disable-model-invocation: true
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
-
 # To Tickets
+
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 
 Break an agreed plan, specification, or conversation into **work items** that use tracer-bullet vertical slices and declare their genuine **blocking edges**.
 

@@ -3,9 +3,9 @@ name: prototype
 description: Commission a Firstmate prototype scout to answer one design question without authorizing production implementation.
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
-
 # Prototype
+
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 
 A prototype is **throwaway code that answers a question**. The question decides the shape.
 

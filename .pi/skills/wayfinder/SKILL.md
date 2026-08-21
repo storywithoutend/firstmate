@@ -4,10 +4,9 @@ description: Plan a huge chunk of work — more than one agent session can hold 
 disable-model-invocation: true
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
-
 ## Firstmate guard
 
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 This upstream workflow assumes direct ownership of issue-tracker state, ticket claims, project artifacts, project branches, and subagents.
 Under Firstmate, use its destination, frontier, fog-of-war, and one-decision-per-session methods inside a planning scout.
 Every subagent below is a Firstmate scout dispatched through the normal lifecycle, and no step creates a project branch: findings live in scout reports, not on `research/<name>` or other throwaway branches.

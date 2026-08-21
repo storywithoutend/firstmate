@@ -5,8 +5,6 @@ argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
-
 Use this skill only when the conversation must move to another agent, directory, or colleague.
 Use `/stow` instead before a Firstmate context reset or compaction because stow preserves durable knowledge and open work.
 

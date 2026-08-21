@@ -4,12 +4,11 @@ description: Configure this repo for the engineering skills — set up its issue
 disable-model-invocation: true
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
-
 # Setup Matt Pocock's Skills
 
 ## Firstmate guard
 
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 Do not run this setup against the Firstmate primary repository merely because the skills are installed there.
 When the captain explicitly asks to configure a target project, scope the requested conventions first and dispatch the documentation changes through that project's normal Firstmate delivery path.
 The project worker must use Firstmate's required `AGENTS.md` helper and preserve the project's existing instruction ownership.

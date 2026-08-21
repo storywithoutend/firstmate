@@ -4,9 +4,9 @@ description: Route implementation authorized from a spec or approved work items 
 disable-model-invocation: true
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
-
 # Implement
+
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 
 Implementation requires an explicit captain request to build the named outcome.
 A discussion, specification, recommendation, prototype verdict, or ticket breakdown alone is not implementation authorization.

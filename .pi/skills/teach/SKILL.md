@@ -5,7 +5,7 @@ disable-model-invocation: true
 argument-hint: "What would you like to learn about?"
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 
 The captain has asked to learn something over multiple sessions.
 

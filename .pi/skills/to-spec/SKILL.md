@@ -4,7 +4,7 @@ description: Turn the current conversation into a draft specification, then publ
 disable-model-invocation: true
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 
 This skill takes the current conversation context and established project evidence and produces a specification.
 Synthesize what is already known rather than reopening the discussion.

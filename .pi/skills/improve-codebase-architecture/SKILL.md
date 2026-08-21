@@ -4,9 +4,9 @@ description: Scan a codebase for deepening opportunities, present them as a visu
 disable-model-invocation: true
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
-
 # Improve Codebase Architecture
+
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 
 Surface architectural friction and propose **deepening opportunities** that turn shallow modules into deep ones.
 The aim is testability and AI-navigability.

@@ -4,12 +4,11 @@ description: Move issues and external PRs through a state machine of triage role
 disable-model-invocation: true
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
-
 # Triage
 
 ## Firstmate guard
 
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 Use this skill only when the captain explicitly requests issue or pull-request triage.
 Commission project investigation through a Firstmate scout, present the evidence and proposed transition, and perform approved comments, labels, closures, or project-file changes through the normal project workflow.
 A triage recommendation does not authorize implementation or merge.

@@ -4,7 +4,7 @@ description: A relentless Firstmate discussion that sharpens project terminology
 disable-model-invocation: true
 ---
 
-When `AGENTS.md` identifies Firstmate, read [Firstmate compatibility](../FIRSTMATE-COMPATIBILITY.md) before applying this skill.
+`AGENTS.md` keeps Firstmate authority over delegation, project writes, implementation authorization, validation, landing, and cleanup.
 
 Call the Skill tool with `grilling` for the captain-facing discussion.
 Call the Skill tool with `domain-modeling` to challenge vocabulary, stress-test scenarios, and identify glossary or ADR outcomes.
