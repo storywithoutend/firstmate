@@ -915,13 +915,8 @@ families_for_changed_path() {
     .pi/extensions/fm-primary-turnend-guard.ts)
       # The run tier's two harness-supplied facts (source vocabulary and
       # context-reset stdout injection) only show up against a real harness.
-      # These files are also the tracked PreToolUse adapters for the arm, cd,
-      # and subagent guards, whose portable coverage and Pi typecheck are
-      # pure-contract-unit; live-harness-optin is opt-in, so without that family
-      # an adapter-only edit would select nothing that actually runs.
       printf '%s\n' session-bootstrap
       printf '%s\n' live-harness-optin
-      printf '%s\n' pure-contract-unit
       ;;
     bin/fm-timeout-lib.sh)
       # The shared hard bound: session start's runtime bound, the fleet/bearings

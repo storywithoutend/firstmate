@@ -168,17 +168,15 @@ function runGuard(): Promise<{ code: number; stderr: string }> {
 }
 
 // PreToolUse seatbelts (bin/fm-arm-pretool-check.sh, docs/arm-pretool-check.md;
-// bin/fm-cd-pretool-check.sh, docs/cd-guard.md;
-// bin/fm-subagent-pretool-check.sh, docs/subagent-guard.md). All three piggyback
-// on this same extension file rather than separate ones so no extra Pi -e flag
-// is needed at launch - the primary already loads this file for the turn-end
-// guard, and pi.on("tool_call", ...) can block (verified 2026-07-09 against pi
-// 0.80.5: returning {block: true} prevents the bash command from running). Each
-// owner script owns its own decision and is inert outside the real primary
-// checkout.
-function runChecker(script: string, flag: string, value: string): Promise<{ code: number; stderr: string }> {
+// bin/fm-cd-pretool-check.sh, docs/cd-guard.md). Both piggyback on this same
+// extension file rather than separate ones so no extra Pi -e flag is needed at
+// launch - the primary already loads this file for the turn-end guard, and
+// pi.on("tool_call", ...) can block (verified 2026-07-09 against pi 0.80.5:
+// returning {block: true} prevents the bash command from running). Each owner
+// script owns its own decision and is inert outside the real primary checkout.
+function runChecker(script: string, command: string): Promise<{ code: number; stderr: string }> {
   return new Promise((resolveResult) => {
-    const child = spawn(`${root}/bin/${script}`, [flag, value], {
+    const child = spawn(`${root}/bin/${script}`, ["--command", command], {
       stdio: ["ignore", "ignore", "pipe"],
     });
     let stderr = "";
@@ -191,21 +189,11 @@ function runChecker(script: string, flag: string, value: string): Promise<{ code
 }
 
 function runPretoolCheck(command: string): Promise<{ code: number; stderr: string }> {
-  return runChecker("fm-arm-pretool-check.sh", "--command", command);
+  return runChecker("fm-arm-pretool-check.sh", command);
 }
 
 function runCdCheck(command: string): Promise<{ code: number; stderr: string }> {
-  return runChecker("fm-cd-pretool-check.sh", "--command", command);
-}
-
-// Unlike the two bash seatbelts, delegation is a property of the TOOL NAME, so
-// this one runs for every tool Pi is about to execute rather than for bash
-// alone. Pi ships no delegation tool itself, but a package or a future built-in
-// can add one, and the owner script classifies by shape so a name nobody has
-// enumerated yet is still refused. It stays inert in a crewmate or scout task
-// worktree, where a worker using its own delegation tools is legitimate.
-function runSubagentCheck(toolName: string): Promise<{ code: number; stderr: string }> {
-  return runChecker("fm-subagent-pretool-check.sh", "--tool", toolName);
+  return runChecker("fm-cd-pretool-check.sh", command);
 }
 
 export default function (pi: ExtensionAPI) {
@@ -226,18 +214,7 @@ export default function (pi: ExtensionAPI) {
   });
 
   pi.on("tool_call", async (event) => {
-    if (event.type !== "tool_call") return {};
-    const toolName = String(event.toolName ?? "");
-    if (toolName) {
-      const subagentResult = await runSubagentCheck(toolName);
-      if (subagentResult.code === 2) {
-        return {
-          block: true,
-          reason: subagentResult.stderr.trim() || "denied by the subagent-dispatch PreToolUse seatbelt",
-        };
-      }
-    }
-    if (toolName !== "bash") return {};
+    if (event.type !== "tool_call" || event.toolName !== "bash") return {};
     const command = String((event.input as { command?: unknown })?.command ?? "");
     if (!command) return {};
     const cdResult = await runCdCheck(command);

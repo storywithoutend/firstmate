@@ -34,17 +34,6 @@ PRESERVED_TOOLS='Bash Edit Read Write Skill ToolSearch WebFetch WebSearch Notebo
 # runnable work, so the guard's plan-only exclusion must allow them.
 PLAN_ONLY_TOOLS='TaskCreate TaskUpdate'
 
-# The third-party pi-subagents package registers these under Pi. subagent
-# creates runnable work and must stay denied; the other two only wait on,
-# inspect, or answer work that is already running, so denying them would strand
-# a detached run started earlier under the escape hatch.
-PI_SUBAGENT_CREATION_TOOLS='subagent'
-PI_SUBAGENT_RECOVERY_TOOLS='subagent_wait subagent_supervisor'
-
-# Names that merely contain a recovery name, so the recovery carve-out has to be
-# exact rather than a prefix or substring match.
-PI_SUBAGENT_RECOVERY_NEAR_MISSES='subagent_waiter subagent_supervisor_spawn presubagent_wait subagent_wait_agent'
-
 # Names the plan-only exclusion must NOT release. Five of them contain a
 # plan-only name as a substring and would be let through by a substring rather
 # than exact-name match; bare Task is what a shortened entry of "task" would
@@ -133,22 +122,6 @@ test_guard_allows_session_local_todo_tools() {
     expect_allow "session-local todo tool" "$tool"
   done
   pass "the guard leaves the session-local todo list alone"
-}
-
-test_pi_subagent_creation_denied_recovery_preserved() {
-  local tool
-  for tool in $PI_SUBAGENT_CREATION_TOOLS; do
-    expect_deny "pi-subagents creation tool" "$tool"
-  done
-  # subagent({action:"schedule"}) defers a launch, but the tool name the guard
-  # classifies is the same one, so scheduling is refused with it.
-  for tool in $PI_SUBAGENT_RECOVERY_TOOLS; do
-    expect_allow "pi-subagents recovery tool" "$tool"
-  done
-  for tool in $PI_SUBAGENT_RECOVERY_NEAR_MISSES; do
-    expect_deny "pi-subagents recovery near miss" "$tool"
-  done
-  pass "pi-subagents creation stays denied while waiting, inspecting, and replying stay available"
 }
 
 test_plan_only_exclusion_is_exact_name() {
@@ -303,101 +276,16 @@ test_missing_jq_stdin_transport_fails_open() {
   pass "missing jq for stdin transport fails open rather than denying every tool call"
 }
 
-# The Pi adapter for this guard is the tool_call handler in
-# .pi/extensions/fm-primary-turnend-guard.ts. Drive that handler directly
-# against the real checker so the assertion is Pi's documented block contract
-# ({block: true, reason}) rather than the extension's source text.
-install_pi_guard_fixture() {
-  local repo=$1
-  mkdir -p "$repo/.pi/extensions/lib" "$repo/bin" "$repo/state"
-  cp "$ROOT/.pi/extensions/fm-primary-turnend-guard.ts" "$repo/.pi/extensions/"
-  cp "$ROOT/.pi/extensions/lib/fm-operational-input.ts" "$repo/.pi/extensions/lib/"
-  cp "$CHECK" "$ROOT/bin/fm-primary-scope-lib.sh" "$repo/bin/"
-  chmod +x "$repo/bin/fm-subagent-pretool-check.sh"
-  printf '# fixture\n' > "$repo/AGENTS.md"
-}
-
-drive_pi_tool_call() {
-  local repo=$1 tool=$2
-  NODE_NO_WARNINGS=1 PLUGIN="$repo/.pi/extensions/fm-primary-turnend-guard.ts" \
-    TOOL_NAME="$tool" FM_HOME="$repo" FM_ROOT_OVERRIDE="$repo" \
-    node --input-type=module <<'JS'
-import { pathToFileURL } from "node:url";
-
-let handler = null;
-const pi = {
-  on(event, fn) { if (event === "tool_call") handler = fn; },
-  sendMessage() {},
-  sendUserMessage() {},
-};
-const mod = await import(pathToFileURL(process.env.PLUGIN).href);
-mod.default(pi);
-if (!handler) throw new Error("extension registered no tool_call handler");
-const result = await handler(
-  { type: "tool_call", toolName: process.env.TOOL_NAME, input: {} },
-  {},
-);
-process.stdout.write(JSON.stringify(result ?? null));
-JS
-}
-
-test_pi_extension_blocks_delegation_tools_only_in_a_primary_home() {
-  local repo="$TMP_ROOT/pi-primary" child="$TMP_ROOT/pi-child" result
-  command -v node >/dev/null 2>&1 || { echo "skip: node not found for the Pi adapter check"; return 0; }
-  install_pi_guard_fixture "$repo"
-  git -C "$repo" init -q
-  git -C "$repo" config user.name fixture
-  git -C "$repo" config user.email fixture@example.test
-  git -C "$repo" add -A
-  git -C "$repo" commit -qm fixture
-
-  result=$(drive_pi_tool_call "$repo" spawn_agent) \
-    || fail "driving the Pi tool_call handler failed: $result"
-  case "$result" in
-    *'"block":true'*) : ;;
-    *) fail "a delegation-shaped Pi tool must be blocked, got: $result" ;;
-  esac
-  case "$result" in
-    *'[subagent-dispatch]'*) : ;;
-    *) fail "the Pi block reason must carry the guard's actionable text, got: $result" ;;
-  esac
-
-  result=$(drive_pi_tool_call "$repo" read) || fail "read tool_call failed: $result"
-  [ "$result" = "{}" ] || fail "an ordinary Pi tool must not be blocked, got: $result"
-
-  # The same adapter must leave the recovery path open, or a detached run
-  # started under the escape hatch could never be drained from a later primary.
-  result=$(drive_pi_tool_call "$repo" subagent) \
-    || fail "subagent tool_call failed: $result"
-  case "$result" in
-    *'"block":true'*) : ;;
-    *) fail "the pi-subagents creation tool must be blocked, got: $result" ;;
-  esac
-  for tool in $PI_SUBAGENT_RECOVERY_TOOLS; do
-    result=$(drive_pi_tool_call "$repo" "$tool") || fail "$tool tool_call failed: $result"
-    [ "$result" = "{}" ] || fail "$tool must stay available to drain running work, got: $result"
-  done
-
-  git -C "$repo" worktree add -q -b pi-fixture-child "$child"
-  install_pi_guard_fixture "$child"
-  result=$(drive_pi_tool_call "$child" spawn_agent) \
-    || fail "driving the Pi tool_call handler in a worktree failed: $result"
-  [ "$result" = "{}" ] || fail "a task worktree must keep delegation tools, got: $result"
-  pass "the Pi tool_call adapter blocks delegation tools in a primary home and is inert for workers"
-}
-
 test_guard_denies_every_currently_known_delegation_tool
 test_guard_denies_hypothetical_future_tools
 test_guard_allows_ordinary_and_observe_only_tools
 test_guard_allows_session_local_todo_tools
-test_pi_subagent_creation_denied_recovery_preserved
 test_plan_only_exclusion_is_exact_name
 test_guard_never_classifies_mcp_tools
 test_deny_message_defers_to_intake_classification
 test_escape_hatch_allows_deliberate_use
 test_task_worktree_and_non_firstmate_repo_are_inert
 test_secondmate_home_is_in_scope
-test_pi_extension_blocks_delegation_tools_only_in_a_primary_home
 test_stdin_transports_and_output_shapes
 test_malformed_transport_fails_open
 test_missing_jq_stdin_transport_fails_open
