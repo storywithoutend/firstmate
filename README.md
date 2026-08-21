@@ -188,13 +188,19 @@ Agent-only reference skills live under `.agents/skills/` and are loaded by first
 
 ### Two-tier skill layout
 
-Firstmate's skills live in two separate places with different audiences:
+Firstmate's own skills live in two separate places with different audiences:
 
 - `.agents/skills/` - agent-loaded skills (this section's table, plus firstmate's agent-only reference skills). Every one of these assumes a live firstmate home and is meaningless, or actively misleading, installed anywhere else, so each carries `metadata.internal: true` in its frontmatter. That flag hides them from installer discovery (tools like the [skills.sh](https://skills.sh) `npx skills add` installer) without affecting how firstmate itself loads them - frontmatter metadata is inert to the agent's own skill loader.
 - `skills/` - public, installer-facing skills meant to be installed standalone into any project, independent of firstmate.
   Each one is a self-contained skill with no dependency on firstmate's paths, tools, or vocabulary.
   Today that is `skills/stow`, a generic session-knowledge-sweep skill that routes findings by explicit instruction first, then existing local conventions, then a private `.stow-notes.md` fallback, and curates tiered entries through decay, local archival, and user-approved on-demand offload proposals.
   It intentionally shares no code with the firstmate-internal `.agents/skills/stow` it is named after, so the two can evolve independently.
+
+### Vendored Pi skills
+
+A Pi or `pi-signed` session in this repo also loads the [Matt Pocock skill set](https://github.com/mattpocock/skills) vendored under `.pi/skills/` - discussion, decomposition, diagnosis, and design methods, adapted locally so [`AGENTS.md`](AGENTS.md) keeps firstmate's authority over delegation, project writes, implementation authorization, validation, review, landing, and cleanup.
+Start at [`ask-matt`](.pi/skills/ask-matt/SKILL.md): it routes a request to the method that fits and names the skills that stay guarded under firstmate.
+No other harness loads them, `.pi/skills/mattpocock-skills.provenance.json` records the upstream source, version, license, and every local compatibility edit, and the root `skills-lock.json` is the installer's lockfile.
 
 ## Documentation
 
@@ -226,3 +232,4 @@ Contributions are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md) for the workf
 ## License
 
 MIT - see [LICENSE](LICENSE).
+The skills vendored under `.pi/skills/` are upstream MIT material and keep their own copyright notice in `.pi/skills/mattpocock-skills-LICENSE`.
